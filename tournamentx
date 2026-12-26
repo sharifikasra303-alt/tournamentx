@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="TOURNAMENTX - The Ultimate Gaming Arena">
+<title>TOURNAMENTX | میدان رقابت</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#080e1c;
+ --panel:#101a2d;
+ --panel2:#142139;
+ --cyan:#19d5e5;
+ --gold:#f3c75b;
+ --text:#f4f7ff;
+ --muted:#91a1bb;
+ --border:#263550;
+ --red:#ff667b;
+ --green:#42d6a0;
+}
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Vazirmatn',sans-serif;
+ padding-bottom:85px;
+}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#080e1cf2;
+ backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--border);
+ padding:13px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:var(--cyan);
+ direction:ltr;
+}
+.logo span{color:var(--gold)}
+.header-profile{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:30px;
+ padding:5px 12px 5px 5px;
+ color:white;
+}
+.avatar{
+ width:38px;height:38px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#19d5e5,#3451a4);
+ display:grid;
+ place-items:center;
+ font-weight:800;
+ overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+main{max-width:950px;margin:auto;padding:20px 15px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ background:linear-gradient(125deg,#142c48,#10213b 55%,#18304b);
+ border:1px solid #28465f;
+ border-radius:22px;
+ padding:27px 22px;
+ position:relative;
+ overflow:hidden;
+ margin-bottom:22px;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:210px;height:210px;
+ border-radius:50%;
+ background:#19d5e51c;
+ left:-65px;top:-80px;
+}
+.hero small{color:var(--cyan);font-weight:700;letter-spacing:2px}
+.hero h1{font-size:30px;line-height:1.5;margin:10px 0}
+.hero p{color:#bdcbe0;margin:0}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:25px 0 13px;
+}
+.section-title h2{font-size:18px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:16px;
+ margin-bottom:15px;
+}
+.winner,.player-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 9px;
+ border-bottom:1px solid var(--border);
+ cursor:pointer;
+}
+.winner:last-child,.player-row:last-child{border:0}
+.person{display:flex;align-items:center;gap:10px;min-width:0}
+.person-name{font-weight:600}
+.amount{color:var(--gold);font-size:13px;font-weight:800;white-space:nowrap}
+.small-avatar{
+ width:39px;height:39px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#203c5a;color:var(--cyan);
+ font-weight:800;flex-shrink:0;
+}
+.btn{
+ border:0;border-radius:11px;padding:11px 16px;
+ background:var(--cyan);color:#06121e;font-weight:800;
+}
+.btn.secondary{
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--border);
+}
+.btn.gold{background:var(--gold);color:#1b170b}
+.btn.danger{background:#542331;color:#ff9eaa}
+.btn.full{width:100%}
+.btn:active{transform:scale(.98)}
+.center{text-align:center}
+.game-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.game{
+ min-height:125px;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,#17263e,#101a2d);
+ border-radius:17px;
+ padding:17px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+.game:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.game-icon{font-size:32px}
+.game h3{margin:8px 0 0;font-size:16px}
+.stat-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.stat{
+ background:var(--panel2);
+ border-radius:13px;
+ padding:13px 5px;
+ text-align:center;
+}
+.stat strong{display:block;color:var(--cyan);font-size:20px}
+.stat span{font-size:11px;color:var(--muted)}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ z-index:30;
+ background:#0b1425f5;
+ border-top:1px solid var(--border);
+ display:flex;justify-content:space-around;
+ padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+nav button{
+ background:none;border:0;color:var(--muted);
+ font-size:11px;display:flex;flex-direction:column;
+ align-items:center;gap:4px;min-width:58px;
+}
+nav button .ico{font-size:21px}
+nav button.active{color:var(--cyan)}
+input,textarea,select{
+ width:100%;background:#0b1425;
+ border:1px solid var(--border);
+ border-radius:10px;padding:12px;
+ color:white;margin:7px 0 13px;
+ outline:none;
+}
+input:focus,textarea:focus{border-color:var(--cyan)}
+label{font-size:13px;color:#bdcbe0}
+.card-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ padding:14px 0;border-bottom:1px solid var(--border);
+}
+.card-row:last-child{border:0}
+.tag{
+ font-size:11px;padding:5px 9px;
+ border-radius:20px;background:#1b354b;color:var(--cyan);
+}
+.wallet-number{font-size:30px;color:var(--gold);font-weight:900}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.modal-bg{
+ position:fixed;inset:0;background:#000b;
+ z-index:50;display:none;align-items:center;justify-content:center;
+ padding:18px;
+}
+.modal-bg.show{display:flex}
+.modal{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:20px;padding:20px;width:100%;max-width:420px;
+ max-height:85vh;overflow:auto;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{background:none;border:0;color:white;font-size:25px}
+.toast{
+ position:fixed;bottom:95px;left:50%;transform:translateX(-50%);
+ background:#1b354b;color:white;padding:11px 17px;
+ border-radius:12px;display:none;z-index:80;
+ white-space:nowrap;font-size:13px;
+}
+.notice{
+ background:#29291d;color:#e8d99a;
+ border:1px solid #5b5129;
+ padding:12px;border-radius:12px;font-size:12px;
+ line-height:1.8;
+}
+footer{text-align:center;color:#61718b;font-size:11px;padding:25px}
+@media(min-width:650px){
+ .game-grid{grid-template-columns:repeat(4,1fr)}
+ .hero{padding:38px}
+ .hero h1{font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TOURNAMENT<span>X</span></div>
+ <button class="header-profile" onclick="showPage('profile')">
+  <div class="avatar" id="headerAvatar">T</div>
+  <span id="headerName">بازیکن</span>
+ </button>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <small>THE ULTIMATE GAMING ARENA</small>
+  <h1>به میدان رقابت خوش آمدی</h1>
+  <p>مهارتت را نشان بده و در جدول بهترین بازیکنان قرار بگیر.</p>
+ </div>
+
+ <div class="section-title">
+  <h2>🏆 برندگان اخیر</h2>
+  <span class="muted">۱۰ نتیجه اخیر</span>
+ </div>
+ <div class="panel" id="winnersList"></div>
+ <button class="btn secondary full" id="showWinners" onclick="toggleWinners()">نمایش همه</button>
+
+ <div class="section-title">
+  <h2>⭐ بهترین بازیکنان</h2>
+  <span class="muted">بازیکنان برتر</span>
+ </div>
+ <div class="panel" id="bestPlayers"></div>
+
+ <div class="section-title"><h2>📊 آمار کلی</h2></div>
+ <div class="stat-grid">
+  <div class="stat"><strong>۴</strong><span>بازی</span></div>
+  <div class="stat"><strong>۱۰</strong><span>برنده اخیر</span></div>
+  <div class="stat"><strong>۱۰۰٪</strong><span>رقابت مهارتی</span></div>
+ </div>
+</section>
+
+<!-- TOURNAMENTS -->
+<section class="page" id="tournaments">
+ <div class="section-title">
+  <h2>🏆 تورنمنت‌ها</h2>
+  <span class="muted">انتخاب بازی</span>
+ </div>
+ <div class="game-grid">
+  <div class="game" onclick="openGame('بیلیارد')">
+   <div class="game-icon">🎱</div><h3>بیلیارد</h3>
+  </div>
+  <div class="game" onclick="openGame('شطرنج')">
+   <div class="game-icon">♟️</div><h3>شطرنج</h3>
+  </div>
+  <div class="game" onclick="openGame('حکم')">
+   <div class="game-icon">🃏</div><h3>حکم</h3>
+  </div>
+  <div class="game" onclick="openGame('تخته نرد')">
+   <div class="game-icon">🎲</div><h3>تخته نرد</h3>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:20px">
+  <h3 id="gameTitle">یک بازی را انتخاب کن</h3>
+  <p class="muted" id="gameDescription">برای مشاهده جزئیات تورنمنت، روی بازی موردنظر بزن.</p>
+  <div class="notice">بخش مسابقات در این نسخه نمایشی است. اجرای مسابقات واقعی و چندنفره در مرحله توسعه سرور اضافه می‌شود.</div>
+ </div>
+</section>
+
+<!-- FRIENDS -->
+<section class="page" id="friends">
+ <div class="section-title"><h2>👥 دوستان</h2></div>
+ <div class="panel">
+  <label>شناسه بازیکن</label>
+  <input id="friendId" placeholder="شناسه بازیکن را وارد کن">
+  <button class="btn full" onclick="addFriend()">افزودن دوست</button>
+ </div>
+ <div class="section-title"><h2>لیست دوستان</h2></div>
+ <div class="panel" id="friendsList">
+  <div class="empty">هنوز دوستی اضافه نکرده‌ای.</div>
+ </div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="wallet">
+ <div class="section-title"><h2>💎 کیف پول</h2></div>
+ <div class="panel center">
+  <div class="muted">موجودی اعتبار مجازی</div>
+  <div class="wallet-number" id="balance">۰</div>
+  <div class="muted">اعتبار</div>
+ </div>
+ <div class="notice">
+  اعتبارهای این نسخه صرفاً امتیاز مجازی داخل سایت هستند و ارزش نقدی ندارند؛ قابل خرید، فروش یا برداشت نیستند.
+ </div>
+ <div class="section-title"><h2>تاریخچه تراکنش‌ها</h2></div>
+ <div class="panel" id="transactions">
+  <div class="empty">تراکنشی ثبت نشده است.</div>
+ </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+ <div class="section-title"><h2>🎧 پشتیبانی</h2></div>
+ <div class="panel">
+  <label>موضوع درخواست</label>
+  <select id="ticketCategory">
+   <option>مشکل حساب کاربری</option>
+   <option>مشکل فنی سایت</option>
+   <option>گزارش مشکل بازیکن</option>
+   <option>پیشنهاد و انتقاد</option>
+   <option>سایر موارد</option>
+  </select>
+  <label>متن پیام</label>
+  <textarea id="ticketMessage" rows="5" placeholder="پیامت را بنویس..."></textarea>
+  <button class="btn full" onclick="sendTicket()">ثبت درخواست</button>
+ </div>
+ <div class="section-title"><h2>درخواست‌های من</h2></div>
+ <div class="panel" id="tickets">
+  <div class="empty">درخواستی ثبت نشده است.</div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="section-title"><h2>👤 پروفایل من</h2></div>
+ <div class="panel center">
+  <div class="avatar" id="profileAvatar" style="width:85px;height:85px;margin:auto;font-size:28px">T</div>
+  <h3 id="profileName">بازیکن</h3>
+  <span class="tag">بازیکن TOURNAMENTX</span>
+  <div style="margin-top:15px">
+   <label>انتخاب تصویر پروفایل</label>
+   <input type="file" id="avatarUpload" accept="image/*" onchange="changeAvatar(event)">
+  </div>
+ </div>
+ <div class="panel">
+  <h3>ویرایش اطلاعات</h3>
+  <label>نام مستعار</label>
+  <input id="nickname" placeholder="نام مستعار جدید">
+  <label>شماره موبایل</label>
+  <input id="phone" placeholder="شماره موبایل">
+  <button class="btn full" onclick="saveProfile()">ذخیره تغییرات</button>
+ </div>
+ <div class="section-title"><h2>آمار بازیکن</h2></div>
+ <div class="stat-grid">
+  <div class="stat"><strong id="myWins">۰</strong><span>تعداد برد</span></div>
+  <div class="stat"><strong>۰</strong><span>تعداد بازی</span></div>
+  <div class="stat"><strong>۰</strong><span>دوستان</span></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>امنیت حساب</h3>
+  <label>رمز عبور فعلی</label>
+  <input type="password" placeholder="در نسخه نهایی">
+  <label>رمز عبور جدید</label>
+  <input type="password" placeholder="در نسخه نهایی">
+  <label>تکرار رمز عبور جدید</label>
+  <input type="password" placeholder="در نسخه نهایی">
+  <button class="btn secondary full" onclick="toast('تغییر رمز در نسخه سروری فعال می‌شود')">تغییر رمز عبور</button>
+  <button class="btn danger full" style="margin-top:10px" onclick="toast('خروج از حساب در نسخه نهایی فعال می‌شود')">خروج از همه نشست‌ها</button>
+ </div>
+</section>
+
+<footer>TOURNAMENTX © 2026 — THE ULTIMATE GAMING ARENA</footer>
+</main>
+
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>خانه</button>
+ <button data-page="tournaments" onclick="showPage('tournaments')"><span class="ico">🏆</span>تورنمنت</button>
+ <button data-page="friends" onclick="showPage('friends')"><span class="ico">👥</span>دوستان</button>
+ <button data-page="wallet" onclick="showPage('wallet')"><span class="ico">💎</span>کیف پول</button>
+ <button data-page="support" onclick="showPage('support')"><span class="ico">🎧</span>پشتیبانی</button>
+</nav>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <div class="modal-head">
+   <h3 id="modalTitle">پروفایل بازیکن</h3>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const winners = [
+ {name:"آرمان",amount:"۲٬۰۰۰",wins:42,games:65},
+ {name:"پارسا",amount:"۱٬۸۰۰",wins:38,games:59},
+ {name:"امیر",amount:"۱٬۵۰۰",wins:34,games:55},
+ {name:"محمد",amount:"۱٬۲۰۰",wins:31,games:52},
+ {name:"سامان",amount:"۱٬۰۰۰",wins:29,games:49},
+ {name:"علی",amount:"۹۰۰",wins:26,games:46},
+ {name:"کیان",amount:"۸۰۰",wins:24,games:43},
+ {name:"ماهان",amount:"۷۰۰",wins:22,games:40},
+ {name:"بردیا",amount:"۶۰۰",wins:19,games:36},
+ {name:"اشکان",amount:"۵۰۰",wins:17,games:33}
+];
+
+let expanded = false;
+let balance = 0;
+let friends = [];
+let tickets = [];
+let profile = {
+ name:localStorage.getItem("tx_name") || "بازیکن",
+ phone:"",
+ avatar:localStorage.getItem("tx_avatar") || ""
+};
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderWinners(){
+ const list=document.getElementById("winnersList");
+ list.innerHTML="";
+ const count=expanded?10:3;
+ winners.slice(0,count).forEach((w,i)=>{
+  const row=document.createElement("div");
+  row.className="winner";
+  row.innerHTML=`
+   <div class="person">
+    <div class="small-avatar">${w.name[0]}</div>
+    <div><div class="person-name">${w.name}</div>
+    <div class="muted">بازیکن برتر</div></div>
+   </div>
+   <div class="amount">${w.amount} اعتبار</div>`;
+  row.onclick=()=>openPlayer(w);
+  list.appendChild(row);
+ });
+ document.getElementById("showWinners").textContent=
+  expanded?"نمایش کمتر":"نمایش همه";
+}
+
+function toggleWinners(){
+ expanded=!expanded;
+ renderWinners();
+}
+
+function renderPlayers(){
+ const box=document.getElementById("bestPlayers");
+ box.innerHTML="";
+ winners.slice(0,5).forEach((w,i)=>{
+  const row=document.createElement("div");
+  row.className="player-row";
+  row.innerHTML=`
+   <div class="person">
+    <div class="small-avatar">${w.name[0]}</div>
+    <div><div class="person-name">${w.name}</div>
+    <div class="muted">${w.wins} برد</div></div>
+   </div>
+   <span class="tag">بازیکن برتر</span>`;
+  row.onclick=()=>openPlayer(w);
+  box.appendChild(row);
+ });
+}
+
+function openPlayer(w){
+ document.getElementById("modalTitle").textContent=w.name;
+ document.getElementById("modalContent").innerHTML=`
+  <div class="center">
+   <div class="small-avatar" style="width:70px;height:70px;margin:auto;font-size:25px">${w.name[0]}</div>
+   <h3>${w.name}</h3>
+  </div>
+  <div class="stat-grid">
+   <div class="stat"><strong>${w.wins}</strong><span>تعداد برد</span></div>
+   <div class="stat"><strong>${w.games}</strong><span>تعداد بازی</span></div>
+   <div class="stat"><strong>${w.amount}</strong><span>آخرین مبلغ (اعتبار)</span></div>
+  </div>
+  <button class="btn full" style="margin-top:18px" onclick="addNamedFriend('${w.name}')">افزودن دوست</button>`;
+ document.getElementById("modalBg").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("modalBg").classList.remove("show");
+}
+
+function openGame(name){
+ document.getElementById("gameTitle").textContent=name;
+ document.getElementById("gameDescription").textContent=
+  "بخش "+name+" انتخاب شد. جزئیات مسابقات و بازی آنلاین در مرحله توسعه اضافه می‌شود.";
+}
+
+function addFriend(){
+ const id=document.getElementById("friendId").value.trim();
+ if(!id){toast("شناسه بازیکن را وارد کن");return}
+ friends.push(id);
+ document.getElementById("friendId").value="";
+ renderFriends();
+ toast("درخواست نمایشی ثبت شد");
+}
+
+function addNamedFriend(name){
+ if(!friends.includes(name))friends.push(name);
+ renderFriends();
+ closeModal();
+ toast("بازیکن به فهرست دوستان اضافه شد");
+}
+
+function renderFriends(){
+ const box=document.getElementById("friendsList");
+ if(!friends.length){
+  box.innerHTML='<div class="empty">هنوز دوستی اضافه نکرده‌ای.</div>';
+  return;
+ }
+ box.innerHTML="";
+ friends.forEach((f,i)=>{
+  const row=document.createElement("div");
+  row.className="card-row";
+  const name=document.createElement("strong");
+  name.textContent=f;
+  const btn=document.createElement("button");
+  btn.className="btn danger";
+  btn.textContent="حذف";
+  btn.onclick=()=>{friends.splice(i,1);renderFriends()};
+  row.append(name,btn);
+  box.appendChild(row);
+ });
+}
+
+function sendTicket(){
+ const category=document.getElementById("ticketCategory").value;
+ const message=document.getElementById("ticketMessage").value.trim();
+ if(!message){toast("متن پیام را وارد کن");return}
+ tickets.unshift({category,message,id:Math.floor(10000+Math.random()*90000)});
+ document.getElementById("ticketMessage").value="";
+ renderTickets();
+ toast("درخواست نمایشی ثبت شد");
+}
+
+function renderTickets(){
+ const box=document.getElementById("tickets");
+ if(!tickets.length){
+  box.innerHTML='<div class="empty">درخواستی ثبت نشده است.</div>';
+  return;
+ }
+ box.innerHTML="";
+ tickets.forEach(t=>{
+  const row=document.createElement("div");
+  row.className="card-row";
+  const info=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=t.category;
+  const desc=document.createElement("div");
+  desc.className="muted";
+  desc.textContent="کد پیگیری: "+t.id;
+  info.append(title,desc);
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent="ثبت شده";
+  row.append(info,tag);
+  box.appendChild(row);
+ });
+}
+
+function saveProfile(){
+ const name=document.getElementById("nickname").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ if(name){
+  profile.name=name;
+  localStorage.setItem("tx_name",name);
+ }
+ profile.phone=phone;
+ updateProfile();
+ toast("اطلاعات نمایشی ذخیره شد");
+}
+
+function updateProfile(){
+ document.getElementById("headerName").textContent=profile.name;
+ document.getElementById("profileName").textContent=profile.name;
+ document.getElementById("nickname").value=profile.name;
+ document.getElementById("phone").value=profile.phone;
+ const html=profile.avatar?
+  `<img src="${profile.avatar}" alt="تصویر پروفایل">`:profile.name[0];
+ document.getElementById("headerAvatar").innerHTML=html;
+ document.getElementById("profileAvatar").innerHTML=html;
+}
+
+function changeAvatar(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ if(file.size>2*1024*1024){
+  toast("حجم تصویر باید کمتر از ۲ مگابایت باشد");return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  profile.avatar=reader.result;
+  localStorage.setItem("tx_avatar",reader.result);
+  updateProfile();
+  toast("تصویر نمایشی تغییر کرد");
+ };
+ reader.readAsDataURL(file);
+}
+
+function toast(message){
+ const box=document.getElementById("toast");
+ box.textContent=message;
+ box.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>box.style.display="none",2500);
+}
+
+renderWinners();
+renderPlayers();
+updateProfile();
+renderFriends();
+renderTickets();
+document.getElementById("balance").textContent=balance.toLocaleString("fa-IR");
+</script>
+
+</body>
+</html>
